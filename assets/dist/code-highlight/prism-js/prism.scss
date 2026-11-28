@@ -47,7 +47,7 @@ mark.under {
     // 弃用，对于 span 来说不连续
     // text-decoration: underline 3px;  /* 添加下划线 */
     --box-shadow-color: transparent; /* 默认颜色 */
-    box-shadow: 0 3px 0 var(--box-shadow-color);
+    box-shadow: 0 2.5px 0 var(--box-shadow-color);
     color: inherit;
     background-color: transparent; /* 移除默认背景色 */
 }

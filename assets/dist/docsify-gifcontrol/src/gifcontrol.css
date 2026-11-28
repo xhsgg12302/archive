@@ -67,3 +67,86 @@
     transform: rotate(360deg);
   }
 }
+
+.gifcontrol-canvas > canvas {
+  display: block;
+}
+
+.gifcontrol-canvas.gifcontrol-started .gifcontrol-controls-element {
+  display: none;
+}
+
+/* 遮罩不拦截点击，控制栏可正常操作；仅中心图标可点播放 */
+.gifcontrol-controls-element {
+  pointer-events: none;
+}
+
+.gifcontrol-controls-element svg {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.gifcontrol-controlbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  /*padding: 2px;*/
+  background: rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 2;
+}
+
+.gifcontrol-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: #fff;
+  fill: currentColor;
+}
+
+.gifcontrol-btn:hover {
+  color: #e5e5e5;
+}
+
+.gifcontrol-btn svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+}
+
+.gifcontrol-frameinput {
+  width: 34px;
+  height: 16px;
+  padding: 0 2px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 10px;
+  text-align: center;
+}
+
+.gifcontrol-frameinput:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.gifcontrol-frameinput::-webkit-outer-spin-button,
+.gifcontrol-frameinput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.gifcontrol-frametotal {
+  font-size: 10px;
+  color: #fff;
+  min-width: 20px;
+}

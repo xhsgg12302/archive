@@ -66,6 +66,7 @@ export class Animator {
     this.loopCount = this.reader.loopCount();
     this.loops = 0;
     this.frameIndex = 0;
+    this.renderedIndex = 0;
     this.running = false;
   }
 
@@ -88,6 +89,22 @@ export class Animator {
     return this;
   }
 
+  renderFrame(index) {
+    var frame;
+    if (this.frames.length === 0) {
+      return this;
+    }
+    index = ((index % this.frames.length) + this.frames.length) % this.frames.length;
+    this.frameIndex = index;
+    this.renderedIndex = index;
+    frame = this.frames[index];
+    // shortcut: 跳帧渲染不重放 disposal 历史，增量帧(disposal 2/3)GIF 跳帧可能有残影；全帧 GIF 正确
+    if (this.onFrame != null) {
+      this.onFrame(frame, index);
+    }
+    return this;
+  }
+
   nextFrame() {
     requestAnimationFrame(this.nextFrameRender.bind(this));
   }
@@ -95,6 +112,7 @@ export class Animator {
   firstFrameRender() {
     var frame, ref;
     frame = this.frames[this.frameIndex];
+    this.renderedIndex = this.frameIndex;
     if ((ref = this.onFrame) != null) {
       ref.apply(this, [frame, this.frameIndex]);
     }
@@ -107,6 +125,7 @@ export class Animator {
       return;
     }
     frame = this.frames[this.frameIndex];
+    this.renderedIndex = this.frameIndex;
     if ((ref = this.onFrame) != null) {
       ref.apply(this, [frame, this.frameIndex]);
     }
