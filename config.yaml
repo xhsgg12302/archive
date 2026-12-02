@@ -101,9 +101,10 @@ params:
   name: xhsgg12302
   title: 📓 Archive
   site_name: 自动垃圾回收集团
-  og_site_name: 伯拉堂科技有限公司
-  canonical_site: https://xhsgg12302.github.io/archive/hugo
-  #canonical_site: https://tech.wtfue.com
+  # og_site_name: 伯拉堂科技有限公司
+  og_site_name: 自动垃圾回收集团
+  #canonical_site: https://xhsgg12302.github.io/archive/hugo
+  canonical_site: https://tech.wtfue.com
   author:
     name: eli_w
     email: contact@wtfue.com
