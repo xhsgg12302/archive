@@ -2,7 +2,7 @@
   <header class="book-header">
     {{- /*  <input type="checkbox" class="toggle" id="menu-control" />  */}}
     <label for="menu-control"><img src="{{ "svg/menu.svg" | relURL }}" class="book-icon" alt="Menu" /></label>
-    <h1 id="page-title"><a href="{{ "" | absLangURL }}">{{ .Site.Params.Title }}</a></h1>
+    <h1 id="page-title"><a href="{{ "" | absLangURL }}"><span class="sr-only">{{ .Site.Params.site_name }}</span><span aria-hidden="true">{{ .Site.Params.Title }}</span></a></h1>
     <div class="spacer"></div>
     {{- /* nav of 'https://ananke-theme.netlify.app/' */}}
     <div class="flex-l items-center">
