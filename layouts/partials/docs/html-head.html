@@ -24,8 +24,8 @@
 
   <title>{{ if not .IsHome }}{{ default (partial "docs/title.html" .) .Params.innerTitle }} | {{ end }}{{ .Site.Params.Site_name -}}</title>
   {{ $manifest := resources.Get "manifest/manifest.json" | resources.ExecuteAsTemplate "manifest/manifest.json" . -}}
-  <link rel="manifest" href="{{ $manifest.RelPermalink }}">
-  <link rel="canonical" href="{{ printf "%s%s" site.Params.canonical_site (strings.TrimPrefix ( strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path ) .RelPermalink) }}">
+  <link rel="manifest" href="{{ $manifest.RelPermalink }}">{{ if ne (strings.TrimSuffix "/" (urls.Parse site.BaseURL).Hostname) (strings.TrimSuffix "/" (urls.Parse site.Params.canonical_site).Hostname) }}
+  <link rel="canonical" href="{{ printf "%s%s" site.Params.canonical_site (strings.TrimPrefix ( strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path ) .RelPermalink) }}">{{ end }}
   <link rel="icon" href="{{ ".images/_media/favicon-tech.ico" | relURL }}" type="image/x-icon">{{ $basePath := partialCached "partials/docs/uri" .Page.Site }}
   <link rel="preload" href="{{ $basePath }}/fonts/fonts/zYX9KVElMYYaJe8bpLHnCwDKjQ76AIFsdP3pBms.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ $basePath }}/fonts/fonts/zYXgKVElMYYaJe8bpLHnCwDKhdHeFaxOedc.woff2" as="font" type="font/woff2" crossorigin>
